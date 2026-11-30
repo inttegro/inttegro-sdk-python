@@ -7,6 +7,8 @@ from inttegro.payout.page import Page
 from inttegro.payout.page_request import PageRequest
 from inttegro.payout.payout import Payout
 from inttegro.payout.set_destinations_request import SetDestinationsRequest
+from inttegro.payout.set_limits_request import SetLimitsRequest
+from inttegro.payout.set_bt_aging_spec_request import SetBTAgingSpecRequest
 from inttegro.payout.settings_lookup import SettingsLookup
 from inttegro.payout.settings_mutation import SettingsMutation
 from inttegro.schedule.payout_request import PayoutRequest
@@ -51,6 +53,14 @@ class AsyncPayouts:
         ``None`` when no schedule is configured.
         """
         return await self.http.post('/payouts/settings', {})
+
+    async def set_limits(self, request: SetLimitsRequest) -> SettingsMutation:
+        """Set the inclusive GHS payout range in minor currency units."""
+        return await self.http.post('/payouts/set_limits', request)
+
+    async def set_bt_aging_spec(self, request: SetBTAgingSpecRequest) -> SettingsMutation:
+        """Select the balance-transaction aging rule used for payouts."""
+        return await self.http.post('/payouts/set_bt_aging_spec', request)
 
     async def schedule(self, payload: PayoutRequest) -> Payout:
         """Schedule a payout using typed destination, limit, reference, and time fields.

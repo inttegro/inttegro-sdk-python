@@ -8,6 +8,8 @@ from inttegro.payout.settings_lookup import SettingsLookup
 from inttegro.payout.settings_mutation import SettingsMutation
 from inttegro.schedule.payout_request import PayoutRequest
 from inttegro.payout.set_destinations_request import SetDestinationsRequest
+from inttegro.payout.set_limits_request import SetLimitsRequest
+from inttegro.payout.set_bt_aging_spec_request import SetBTAgingSpecRequest
 from inttegro.payout.destinations_input import DestinationsInput
 from inttegro.payout.page_request import PageRequest
 from inttegro.search import Page as SearchPage, Request as SearchRequest
@@ -18,6 +20,12 @@ class AsyncPayouts:
         ...
 
     async def set_destinations(self, destinations: SetDestinationsRequest | DestinationsInput) -> SettingsMutation:
+        ...
+
+    async def set_limits(self, request: SetLimitsRequest) -> SettingsMutation:
+        ...
+
+    async def set_bt_aging_spec(self, request: SetBTAgingSpecRequest) -> SettingsMutation:
         ...
 
     async def settings(self) -> SettingsLookup:
