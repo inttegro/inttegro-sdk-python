@@ -21,7 +21,17 @@ from inttegro import (
 )
 from inttegro.order import DocumentDeliveryResult as OrderDocumentDeliveryResult
 from inttegro.order import Order, Page as OrderPage
-from inttegro.payout import DestinationsInput, PageRequest
+from inttegro.payout import (
+    AmountLimitsInput,
+    AmountRangeInput,
+    BTAgingSpecId,
+    BTAgingSpecSelection,
+    DestinationsInput,
+    LimitsInput,
+    PageRequest,
+    SetBTAgingSpecRequest,
+    SetLimitsRequest,
+)
 from inttegro.refund import OrderProductLineItem, Refund
 from inttegro.schedule import PayoutRequest
 from inttegro.client import InttegroClient
@@ -563,6 +573,16 @@ class InttegroClientTest(unittest.TestCase):
         client.payouts.set_destinations(
             DestinationsInput(ghs="dest")
         )
+        client.payouts.set_limits(SetLimitsRequest(
+            limits=LimitsInput(
+                amount=AmountLimitsInput(
+                    ghs=AmountRangeInput(min=25_000, max=500_000)
+                )
+            )
+        ))
+        client.payouts.set_bt_aging_spec(SetBTAgingSpecRequest(
+            bt_aging_spec=BTAgingSpecSelection(id=BTAgingSpecId.HOURLY_48)
+        ))
         client.payouts.settings()
         client.payouts.disable_automatic()
         client.payouts.enable_automatic()

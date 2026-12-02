@@ -12,8 +12,8 @@ from inttegro._model_base import ApiModel
 class SettingsLimits(ApiModel):
     """Platform limits applied to payouts."""
 
-    amount: PayoutAmountLimits = field(init=False)
-    """Inclusive payout amount range. Required. Python type: ``PayoutAmountLimits``; wire name: ``amount``; JSON type: object"""
+    amount: AmountLimitsByCurrency = field(init=False)
+    """Closed currency-specific payout ranges. Required. Python type: ``AmountLimitsByCurrency``; wire name: ``amount``; JSON type: object"""
 
 
-from inttegro.payout.amount_limits import AmountLimits as PayoutAmountLimits
+from inttegro.payout.amount_limits_by_currency import AmountLimitsByCurrency
