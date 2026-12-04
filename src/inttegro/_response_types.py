@@ -48,6 +48,7 @@ from inttegro.payout.page import Page as PayoutPage
 from inttegro.payout.settings_lookup import SettingsLookup as PayoutSettingsLookup
 from inttegro.payout.settings_mutation import SettingsMutation as PayoutSettingsMutation
 from inttegro.price.page import Page as PricePage
+from inttegro.offer import Coupon, CouponPage, Discount, DiscountPage, Promotion, PromotionPage
 from inttegro.product.product import Product
 from inttegro.product.page import Page as ProductPage
 from inttegro.purchase_intent.purchase_intent import PurchaseIntent
@@ -77,6 +78,9 @@ def _resource(model: Any, field: str) -> ResponseShape:
 
 
 RESPONSE_TYPES_BY_PATH: dict[str, ResponseShape] = {
+    '/coupons/archive': _resource(Coupon, 'coupon'), '/coupons/create': _resource(Coupon, 'coupon'), '/coupons/lookup': _resource(Coupon, 'coupon'), '/coupons/page': _resource(CouponPage, 'page'), '/coupons/update': _resource(Coupon, 'coupon'),
+    '/discounts/archive': _resource(Discount, 'discount'), '/discounts/create': _resource(Discount, 'discount'), '/discounts/lookup': _resource(Discount, 'discount'), '/discounts/page': _resource(DiscountPage, 'page'), '/discounts/update': _resource(Discount, 'discount'),
+    '/promos/activate': _resource(Promotion, 'promo'), '/promos/adjust_schedule': _resource(Promotion, 'promo'), '/promos/archive': _resource(Promotion, 'promo'), '/promos/create': _resource(Promotion, 'promo'), '/promos/deactivate': _resource(Promotion, 'promo'), '/promos/lookup': _resource(Promotion, 'promo'), '/promos/page': _resource(PromotionPage, 'page'), '/promos/update': _resource(Promotion, 'promo'),
     '/apps/capabilities': _resource(ApplicationCapabilities, 'capabilities'), '/apps/create': _resource(Application, 'app'), '/apps/lookup': _resource(Application, 'app'), '/apps/update': _resource(Application, 'app'),
     '/children_policies/lookup': _resource(ChildrenPolicy, 'children_policy'), '/children_policies/page': _resource(ChildrenPolicyPage, 'page'),
     '/operating_policies/create': _resource(OperatingPolicy, 'operating_policy'), '/operating_policies/lookup': _resource(OperatingPolicy, 'operating_policy'), '/operating_policies/page': _resource(OperatingPolicyPage, 'page'), '/operating_policies/update': _resource(OperatingPolicy, 'operating_policy'),

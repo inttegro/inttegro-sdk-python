@@ -16,6 +16,7 @@ from . import message_template as message_template
 from . import money as money
 from . import order as order
 from . import otp as otp
+from . import offer as offer
 from . import payment as payment
 from . import payment_method as payment_method
 from . import payout as payout

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [15.2.0] - 2026-12-04
+
+- Added typed synchronous and asynchronous coupon, discount, and promotion
+  resources covering their complete public operation sets.
+
 ## [15.1.0] - 2026-12-02
 
 - Added strongly typed payout settings operations for configuring GHS amount
