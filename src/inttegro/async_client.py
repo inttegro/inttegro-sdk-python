@@ -22,6 +22,9 @@ from .async_resources.otp import AsyncOtp
 from .async_resources.payment_methods import AsyncPaymentMethods
 from .async_resources.payouts import AsyncPayouts
 from .async_resources.prices import AsyncPrices
+from .async_resources.coupons import AsyncCoupons
+from .async_resources.discounts import AsyncDiscounts
+from .async_resources.promotions import AsyncPromotions
 from .async_resources.products import AsyncProducts
 from .async_resources.purchase_intents import AsyncPurchaseIntents
 from .async_resources.refunds import AsyncRefunds
@@ -59,6 +62,9 @@ class AsyncInttegroClient:
     customers: AsyncCustomers
     products: AsyncProducts
     prices: AsyncPrices
+    coupons: AsyncCoupons
+    discounts: AsyncDiscounts
+    promotions: AsyncPromotions
     purchase_intents: AsyncPurchaseIntents
     refunds: AsyncRefunds
     chimes: AsyncChimes
@@ -116,6 +122,9 @@ class AsyncInttegroClient:
         self.customers = AsyncCustomers(self.http)
         self.products = AsyncProducts(self.http)
         self.prices = AsyncPrices(self.http)
+        self.coupons = AsyncCoupons(self.http)
+        self.discounts = AsyncDiscounts(self.http)
+        self.promotions = AsyncPromotions(self.http)
         self.purchase_intents = AsyncPurchaseIntents(self.http)
         self.refunds = AsyncRefunds(self.http)
         self.chimes = AsyncChimes(self.http)

@@ -20,6 +20,9 @@ from .resources.payment_methods import PaymentMethods
 from .resources.payouts import Payouts
 from .resources.products import Products
 from .resources.prices import Prices
+from .resources.coupons import Coupons
+from .resources.discounts import Discounts
+from .resources.promotions import Promotions
 from .resources.purchase_intents import PurchaseIntents
 from .resources.refunds import Refunds
 from .resources.spec import Spec
@@ -108,6 +111,9 @@ class InttegroClient:
     customers: Customers
     products: Products
     prices: Prices
+    coupons: Coupons
+    discounts: Discounts
+    promotions: Promotions
     purchase_intents: PurchaseIntents
     refunds: Refunds
     chimes: Chimes
@@ -196,6 +202,9 @@ class InttegroClient:
         self.customers = Customers(self.http)
         self.products = Products(self.http)
         self.prices = Prices(self.http)
+        self.coupons = Coupons(self.http)
+        self.discounts = Discounts(self.http)
+        self.promotions = Promotions(self.http)
         self.purchase_intents = PurchaseIntents(self.http)
         self.refunds = Refunds(self.http)
         self.chimes = Chimes(self.http)
