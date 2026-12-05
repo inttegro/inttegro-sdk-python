@@ -261,8 +261,12 @@ class ReportingErrorTransport:
 
 
 class BalanceTransactionTransport:
+    def __init__(self):
+        self.requests = []
+
     def __call__(self, req, timeout):
         del timeout
+        self.requests.append(req)
         if urllib.parse.urlparse(req.full_url).path.endswith("/lookup"):
             body = {
                 "transaction": {
@@ -270,7 +274,13 @@ class BalanceTransactionTransport:
                     "type": "payment",
                     "payment_id": "py_123",
                     "order_id": "or_123",
-                    "amount": {"currency": "GHS", "value": 2500},
+                    "amount": {
+                        "available": 1500,
+                        "currency": "GHS",
+                        "pending": 1000,
+                        "spent": 0,
+                        "value": 2500,
+                    },
                     "created_at": "2026-08-31T12:00:00Z",
                 }
             }
@@ -518,10 +528,11 @@ class InttegroClientTest(unittest.TestCase):
         )
 
     def test_balance_transactions_expose_matching_semantic_sources(self):
+        transport = BalanceTransactionTransport()
         client = InttegroClient(
             api_key="test",
             base_url="https://api.inttegro.com",
-            transport=BalanceTransactionTransport(),
+            transport=transport,
         )
 
         payment = client.balance_transactions.lookup("bt_payment")
@@ -529,11 +540,28 @@ class InttegroClientTest(unittest.TestCase):
         self.assertEqual("py_123", payment.payment_id)
         self.assertFalse(hasattr(payment, "refund_id"))
         self.assertEqual(2500, payment.amount.value)
+        self.assertEqual(1500, payment.amount.available)
+        self.assertEqual(0, payment.amount.spent)
+        self.assertFalse(hasattr(payment, "payout_configuration"))
 
-        refund = client.balance_transactions.page({"page_number": 1}).transactions[0]
+        client.balance_transactions.page({})
+        default_body = json.loads(transport.requests[-1].data.decode("utf-8"))
+        self.assertEqual({"page_number": 1, "page_size": 20}, default_body)
+
+        refund = client.balance_transactions.page({"page_number": 0}).transactions[0]
         self.assertEqual("refund", refund.type)
         self.assertEqual("rf_123", refund.refund_id)
         self.assertFalse(hasattr(refund, "payment_id"))
+        page_body = json.loads(transport.requests[-1].data.decode("utf-8"))
+        self.assertEqual({"page_number": 0, "page_size": 20}, page_body)
+
+        client.balance_transactions.page({"page_size": 256})
+        partial_body = json.loads(transport.requests[-1].data.decode("utf-8"))
+        self.assertEqual({"page_number": 1, "page_size": 256}, partial_body)
+
+        client.balance_transactions.page({"page_number": 7, "page_size": 64})
+        explicit_body = json.loads(transport.requests[-1].data.decode("utf-8"))
+        self.assertEqual({"page_number": 7, "page_size": 64}, explicit_body)
 
     def test_paths_cover_spec(self):
         recorder = TransportRecorder()

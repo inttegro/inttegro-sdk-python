@@ -20,7 +20,13 @@ class Amount(ApiModel):
 
     API contract schema: ``BalanceTransactionAmount``.
     """
+    available: int | None = field(init=False)
+    """Payment-only available partition in minor units. Optional. Python type: ``int | None``; wire name: ``available``; JSON type: integer or absent"""
     currency: str = field(init=False)
     """Currency code as stored on the transaction. Required. Python type: ``str``; wire name: ``currency``; JSON type: string"""
+    pending: int | None = field(init=False)
+    """Payment-only pending partition in minor units. Optional. Python type: ``int | None``; wire name: ``pending``; JSON type: integer or absent"""
+    spent: int | None = field(init=False)
+    """Payment-only spent partition in minor units; zero remains present. Optional. Python type: ``int | None``; wire name: ``spent``; JSON type: integer or absent"""
     value: int = field(init=False)
     """Unsigned amount in the currency's smallest unit. Required. Python type: ``int``; wire name: ``value``; JSON type: integer. Constraints: minimum 0"""

@@ -19,6 +19,6 @@ class PageRequest(ApiRequest):
     API contract schema: ``PageBalanceTransactionsRequest``.
     """
     page_number: int
-    """The page number associated with this page request. Required. Python type: ``int``; wire name: ``page_number``; JSON type: integer. Constraints: minimum 1; maximum 10"""
+    """The page number associated with this page request. Required. Python type: ``int``; wire name: ``page_number``; JSON type: integer. Constraints: minimum 0; maximum 10"""
     page_size: int
     """The page size associated with this page request. Required. Python type: ``int``; wire name: ``page_size``; JSON type: integer. Constraints: minimum 1; maximum 256"""

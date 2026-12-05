@@ -7,9 +7,9 @@ class AsyncBalanceTransactions:
     """
     Balance transactions resource for viewing detailed account activity.
 
-    Balance transactions are merchant balance entries caused by payments or refunds.
-    ``type`` is either ``payment`` or ``refund`` and identifies the semantic source,
-    not accounting direction. The matching ``payment_id`` or ``refund_id`` is present.
+    Balance transactions are merchant balance entries caused by payments, refunds, or payouts.
+    ``type`` identifies the semantic source, not accounting direction. The matching
+    ``payment_id``, ``refund_id``, or ``payout_id`` is present.
 
     See https://studio.inttegro.com/api/balance-transactions for detailed documentation.
     """
@@ -36,7 +36,7 @@ class AsyncBalanceTransactions:
         """
         List balance transactions with page-based pagination.
 
-        Retrieves payment- and refund-sourced merchant balance entries, sorted by
+        Retrieves payment-, refund-, and payout-sourced merchant balance entries, sorted by
         creation date (most recent first).
 
         Args:
@@ -72,4 +72,9 @@ class AsyncBalanceTransactions:
             - Payouts.page(): List payouts (source of payout transactions)
             - https://studio.inttegro.com/api/balance-transactions/page
         """
-        return await self.http.post('/balance_transactions/page', payload or {})
+        pagination = dict(payload or {})
+        if pagination.get('page_number') is None:
+            pagination['page_number'] = 1
+        if pagination.get('page_size') is None:
+            pagination['page_size'] = 20
+        return await self.http.post('/balance_transactions/page', pagination)
