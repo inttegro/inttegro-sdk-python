@@ -42,8 +42,6 @@ class BalanceTransaction(ApiModel):
     """Present when `type` is `refund`; omitted when `type` is `payment`. Optional; nullable. Python type: ``str | None``; wire name: ``refund_id``; JSON type: string"""
     type: Literal['payment', 'refund', 'payout'] = field(init=False)
     """Semantic source or cause of the transaction, not its direction. Required. Python type: ``Literal['payment', 'refund', 'payout']``; wire name: ``type``; JSON type: string."""
-    payout_configuration: PaymentPayoutConfiguration | None = field(init=False)
-    """The payout configuration associated with this balance transaction. Optional; nullable. Python type: ``PaymentPayoutConfiguration | None``; wire name: ``payout_configuration``; JSON type: object"""
     allocations: list[BalanceTransactionAllocation] | None = field(init=False)
     """All current pending and completed allocations. Released allocations are omitted. Python type: ``list[BalanceTransactionAllocation] | None``; wire name: ``allocations``; JSON type: array"""
     available_amount: BalanceTransactionAmount | None = field(init=False)
@@ -55,4 +53,3 @@ class BalanceTransaction(ApiModel):
 
 from inttegro.balance_transaction.amount import Amount as BalanceTransactionAmount
 from inttegro.balance_transaction.allocation import Allocation as BalanceTransactionAllocation
-from inttegro.payment.payout_configuration import PayoutConfiguration as PaymentPayoutConfiguration

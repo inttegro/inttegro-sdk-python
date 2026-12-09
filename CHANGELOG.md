@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+## [16.0.0] - 2026-12-09
+
+- **Breaking:** aligned balance-transaction models to the public contract, including payment amount partitions.
+
 ## [15.2.0] - 2026-12-04
 
 - Added typed synchronous and asynchronous coupon, discount, and promotion
